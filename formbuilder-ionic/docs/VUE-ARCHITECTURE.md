@@ -89,6 +89,35 @@ an optional `disabled` **predicate function**, so live gates (the CSV Import
 button waits for a selected column) stay reactive. Bodies are components
 selected by `kind`; business logic stays in the owning store.
 
+## Text sanitisation contract (angle brackets and README)
+
+No field ever stores raw `<` or `>` — every stored value is either inert text
+or entity-encoded markup. Two pipelines, by field type:
+
+- **README questions** (`vue/models/readme-sanitizer.js`): the Tiptap output
+  is sanitised against `PARAMETERS.README_ALLOWED_TAGS` (legacy
+  `README_ALLOWED_TAGS` parity: `p, br, b, strong, i, em, u`; anchors unwrap
+  to their label text, images drop, bare URLs stay inert text, attributes
+  stripped), then user-typed angle brackets — which reach the sanitiser as
+  `&lt;`/`&gt;` text entities while real markup is still raw tags — are
+  swapped for the `PARAMETERS.ANGLE_BRACKET_LOOKALIKES` characters
+  (`\ufe64`/`\ufe65`), whitespace is collapsed, `&nbsp;` dropped, and the
+  result is entity-encoded (`encodeReadme`). The server receives
+  `&lt;p&gt;…&lt;/p&gt;`; every client decodes + re-sanitises at render (the
+  mobile app's `htmlDecode`).
+- **Everything else** (question text, possible answers): no entity encoding.
+  Any `<`/`>` is swapped for the look-alike characters directly, at input
+  time (`sanitizeQuestion`, `sanitizeAnswer`), so the value can never turn
+  into markup in the app or the dataviewer.
+
+The look-alike swap is what keeps a user-typed `<` from coming back to life
+as markup: stored as `&lt;` it would decode into a real `<` inside the HTML
+string at render time and the browser parser would treat it as a tag. The
+look-alike character renders identically but is never parsed. Constants live
+in `src/config/parameters.js`; the contract is pinned in
+`tests/readme-text.test.js` and mirrored by the mobile app's
+`htmlDecode`/DOMPurify policy.
+
 ## DOM access rules
 
 1. **Everything Vue renders is reached by template ref.** No

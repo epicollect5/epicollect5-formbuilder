@@ -119,6 +119,18 @@ When generating Vue components:
 
  - Always use the rules defined in the eslint.config.js file
 
+## Constants
+
+- Shared constants live in `src/config/`, never inline in models, components or services:
+  - `parameters.js` — limits, tuning values and contract vocabularies (the `PARAMETERS` object)
+  - `question-types.js` — the question-type taxonomy
+  - `strings.js` — user-facing copy
+- Do **NOT** hardcode magic values, tag lists, regexes or protocol/character vocabularies at call sites.
+- Import `PARAMETERS` (or the relevant config module) instead; when a constant is needed in more than one place, it must already be in `src/config/`.
+- Match the mobile app's naming when a constant mirrors one of its values (e.g. `README_MAX_LENGTH`).
+
+---
+
 ## State
 
 - Use `reactive()`, **NOT** `ref()`.
