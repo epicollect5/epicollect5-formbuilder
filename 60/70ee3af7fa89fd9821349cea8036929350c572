@@ -1,0 +1,14 @@
+formbuilder-ionic/tests/readme-text.test.js
+  h_2231ff2aa93473 44-51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6070ee3af7fa89fd9821349cea8036929350c572",
+  "prompts": {},
+  "humans": {
+    "h_2231ff2aa93473": {
+      "author": "Mirko <mirko.menegazzo@gmail.com>"
+    }
+  }
+}
