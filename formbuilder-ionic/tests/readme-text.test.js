@@ -41,6 +41,14 @@ describe('readme storage contract', () => {
         expect(sanitizeReadmeHtml('<script>alert(1)</script><p>Safe</p>')).toBe('<p>Safe</p>');
     });
 
+    it('strips tags outside the legacy allowlist, keeping their text', () => {
+        //explicit ALLOWED_TAGS (legacy README_ALLOWED_TAGS parity): anything
+        //beyond p, br, b, strong, i, em, u goes, text content stays
+        expect(sanitizeReadmeHtml('<div>boxed</div>')).toBe('boxed');
+        expect(sanitizeReadmeHtml('<h3>Head</h3><table><tr><td>cell</td></tr></table>')).toBe('Headcell');
+        expect(sanitizeReadmeHtml('<font face="Arial" size="3">Word</font>')).toBe('Word');
+    });
+
     it('stores the edited html encoded, attribute-free, without links or images', () => {
         expect(toStoredReadmeHtml('<p>See <a href="https://example.test">docs</a></p>'))
             .toBe('&lt;p&gt;See docs&lt;/p&gt;');
