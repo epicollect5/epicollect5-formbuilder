@@ -1,0 +1,16 @@
+formbuilder-ionic/tests/readme-text.test.js
+  h_2231ff2aa93473 1-92
+formbuilder-ionic/tests/vue-components.test.js
+  h_2231ff2aa93473 524-537
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4bbc85c28aac41f97a07ab9ff79872d6fb8545f9",
+  "prompts": {},
+  "humans": {
+    "h_2231ff2aa93473": {
+      "author": "Mirko <mirko.menegazzo@gmail.com>"
+    }
+  }
+}
