@@ -7,7 +7,7 @@ import { PARAMETERS } from '@/config/parameters.js';
 import { createView } from '@/ui/dom.js';
 import readme_editor_view from '@/views/readme-editor.html?raw';
 
-const ALLOWED_TAGS = new Set(['p', 'br', 'b', 'strong', 'i', 'em', 'u']);
+const ALLOWED_TAGS = new Set(PARAMETERS.README_ALLOWED_TAGS);
 const DISCARDED_TAGS = new Set(['script', 'style', 'iframe', 'object']);
 
 export const ReadmeLength = Extension.create({

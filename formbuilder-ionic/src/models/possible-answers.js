@@ -65,8 +65,8 @@ export const markAnswersRaw = (inputs) => {
  */
 export const sanitizeAnswer = (value) => {
     return String(value === undefined || value === null ? '' : value)
-        .replace(/</g, '\ufe64')
-        .replace(/>/g, '\ufe65')
+        .replace(/</g, PARAMETERS.ANGLE_BRACKET_LOOKALIKES.open)
+        .replace(/>/g, PARAMETERS.ANGLE_BRACKET_LOOKALIKES.close)
         .slice(0, PARAMETERS.MAX_ANSWER_LENGTH);
 };
 

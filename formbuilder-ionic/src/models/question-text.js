@@ -30,7 +30,11 @@ export const sanitizeQuestion = (input, value) => {
     const text = value === undefined || value === null ? '' : String(value);
     const limit = input && input.type === QUESTION_TYPE.README ? PARAMETERS.README_MAX_LENGTH : PARAMETERS.QUESTION_MAX_LENGTH;
     // Legacy stores angle brackets as look-alike Unicode instead of markup.
-    const sanitized = input && input.type === QUESTION_TYPE.README ? text : text.replace(/>/g, '\ufe65').replace(/</g, '\ufe64');
+    const sanitized = input && input.type === QUESTION_TYPE.README
+        ? text
+        : text
+            .replace(/>/g, PARAMETERS.ANGLE_BRACKET_LOOKALIKES.close)
+            .replace(/</g, PARAMETERS.ANGLE_BRACKET_LOOKALIKES.open);
 
     return sanitized.slice(0, limit);
 };

@@ -23,6 +23,14 @@ export const PARAMETERS = {
 
     QUESTION_MAX_LENGTH: 255,
     README_MAX_LENGTH: 1000,
+    /*
+        Readme storage contract (legacy README_ALLOWED_TAGS parity): the only
+        tags a readme may keep, entity-encoded on store, and the private-use
+        characters user-typed angle brackets are swapped for so they can never
+        be stored as markup or entities.
+     */
+    README_ALLOWED_TAGS: ['p', 'br', 'b', 'strong', 'i', 'em', 'u'],
+    ANGLE_BRACKET_LOOKALIKES: { open: '\ufe64', close: '\ufe65' },
     QUESTION_PREVIEW_LENGTH: 50,
     REGEX_MAX_LENGTH: 50,
     MIN_MAX_LENGTH: 50,
