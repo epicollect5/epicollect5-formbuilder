@@ -27,7 +27,8 @@
 import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue';
 import { Editor } from '@tiptap/core';
 import StarterKit from '@tiptap/starter-kit';
-import { ReadmeLength, sanitizeEditorHTML } from '@/ui/readme-editor.js';
+import { ReadmeLength } from '@/ui/readme-editor.js';
+import { fromStoredReadmeHtml, toStoredReadmeHtml } from '@/vue/models/readme-sanitizer.js';
 import { useRootStore } from '@/vue/stores/root-store.js';
 
 /*
@@ -35,8 +36,9 @@ import { useRootStore } from '@/vue/stores/root-store.js';
     content markup (the vanilla factory built them from a ?raw view) and the
     editor lifecycle: created on mount, destroyed on unmount; the :key on the
     host rebuilds it per selected question, like the vanilla re-render did.
-    Only the contract-pure helpers stay shared with the vanilla factory:
-    the ReadmeLength extension and the HTML sanitiser (ui/readme-editor.js).
+    The ReadmeLength extension stays shared with the vanilla factory; the
+    sanitising/storage pipeline is the Vue one (vue/models/readme-sanitizer.js),
+    backed by DOMPurify with the same policy as the mobile app's htmlDecode.
     Toolbar state and the empty placeholder are reactive, not imperative
     attribute writes.
  */
@@ -119,7 +121,7 @@ export default {
                     }),
                     ReadmeLength
                 ],
-                content: store.readmeValue || '<p></p>',
+                content: fromStoredReadmeHtml(store.readmeValue) || '<p></p>',
                 editorProps: {
                     attributes: {
                         'aria-label': 'Readme text',
@@ -128,7 +130,7 @@ export default {
                 },
                 onUpdate: (event) => {
                     const plain_text = event.editor.getText();
-                    const html = plain_text === '' ? '' : sanitizeEditorHTML(event.editor.getHTML());
+                    const html = plain_text === '' ? '' : toStoredReadmeHtml(event.editor.getHTML());
 
                     // the selection may have changed since mount; the rebuild
                     // key guards this, but the vanilla checked the ref too

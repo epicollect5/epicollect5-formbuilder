@@ -21,6 +21,7 @@
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1",
     "compression-streams-polyfill": "^0.1.7",
+    "dompurify": "^3.5.0",
     "ionicons": "8.1.0",
     "pinia": "^4.1.0",
     "rollbar": "^4.2.1",

@@ -35,6 +35,26 @@ export const sanitizeQuestion = (input, value) => {
     return sanitized.slice(0, limit);
 };
 
+/*
+    The readme question travels entity-encoded: the legacy builder encoded on
+    save (utils.encodeHtml) and every client — the mobile app's htmlDecode
+    first — renders from the encoded value. Decode before editing or
+    previewing, encode before storing. Same semantics as the legacy helpers.
+ */
+export const decodeReadme = (question) => {
+    const textarea = document.createElement('textarea');
+
+    textarea.innerHTML = String(question === undefined || question === null ? '' : question);
+
+    return textarea.value;
+};
+
+export const encodeReadme = (html) => {
+    return String(html === undefined || html === null ? '' : html).replace(/[&<>"']/g, (character) => {
+        return '&' + {'&': 'amp', '<': 'lt', '>': 'gt', '"': 'quot', "'": '#39'}[character] + ';';
+    });
+};
+
 export const getQuestionLabel = (input) => {
     if (!input || !input.question) {
         return input && input.type === QUESTION_TYPE.README ? PANEL_MESSAGES.README_LABEL : PANEL_MESSAGES.UNTITLED_QUESTION;
@@ -44,7 +64,7 @@ export const getQuestionLabel = (input) => {
         return input.question;
     }
 
-    const parsed = new DOMParser().parseFromString(input.question, 'text/html');
+    const parsed = new DOMParser().parseFromString(decodeReadme(input.question), 'text/html');
 
     return parsed.body.textContent.trim() || PANEL_MESSAGES.README_LABEL;
 };
