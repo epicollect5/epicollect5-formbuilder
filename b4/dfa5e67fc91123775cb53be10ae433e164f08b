@@ -1,0 +1,22 @@
+formbuilder-ionic/src/config/parameters.js
+  h_2231ff2aa93473 26-33
+formbuilder-ionic/src/models/possible-answers.js
+  h_2231ff2aa93473 68-69
+formbuilder-ionic/src/models/question-text.js
+  h_2231ff2aa93473 33-37
+formbuilder-ionic/src/ui/readme-editor.js
+  h_2231ff2aa93473 10
+formbuilder-ionic/src/vue/models/readme-sanitizer.js
+  h_2231ff2aa93473 4,9-13,23,34-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b4dfa5e67fc91123775cb53be10ae433e164f08b",
+  "prompts": {},
+  "humans": {
+    "h_2231ff2aa93473": {
+      "author": "Mirko <mirko.menegazzo@gmail.com>"
+    }
+  }
+}
