@@ -1,0 +1,16 @@
+formbuilder-ionic/docs/CODE-STYLE-VUE.md
+  h_2231ff2aa93473 122-133
+formbuilder-ionic/docs/VUE-ARCHITECTURE.md
+  h_2231ff2aa93473 92-120
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1177b36c98b57d803893ab348404fea2d73c73a5",
+  "prompts": {},
+  "humans": {
+    "h_2231ff2aa93473": {
+      "author": "Mirko <mirko.menegazzo@gmail.com>"
+    }
+  }
+}
