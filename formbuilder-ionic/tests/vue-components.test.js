@@ -521,6 +521,20 @@ describe('vue readme editor', () => {
         wrapper.unmount();
     });
 
+    it('decodes the stored entity-encoded readme for editing', async () => {
+        // the server stores readme questions entity-encoded; the editor must
+        // receive the decoded markup, not literal entity text
+        const wrapper = await mountReadme('&lt;p&gt;Hello &lt;b&gt;world&lt;/b&gt;&lt;/p&gt;');
+
+        const content = wrapper.find('.builder__readme-content');
+
+        expect(content.element.querySelector('.ProseMirror').textContent).toBe('Hello world');
+        // ProseMirror renders the bold mark as <strong>
+        expect(content.element.querySelector('strong')).not.toBeNull();
+
+        wrapper.unmount();
+    });
+
     it('keeps the toolbar pressed state reactive', async () => {
         const wrapper = await mountReadme('');
 
